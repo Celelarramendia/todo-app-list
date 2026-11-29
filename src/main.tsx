@@ -1,11 +1,23 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App'
 
+import React from 'react';
+import ReactDOM from 'react-dom/client';
 
-ReactDOM.createRoot(document.getElementById('root') !).render(
-    <React.StrictMode>
-    <App />
+import { BrowserRouter } from 'react-router-dom';
+
+import App from './App';
+import { TasksProvider } from './context/TasksContext';
+
+import './index.css';
+import './App.css';
+
+ReactDOM.createRoot(
+  document.getElementById('root')!
+).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <TasksProvider>
+        <App />
+      </TasksProvider>
+    </BrowserRouter>
   </React.StrictMode>
-
-)
+);

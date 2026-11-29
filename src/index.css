@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #1f2937;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  min-height: 76px;
+  padding: 0 7%;
+  background: #fff;
+  border-bottom: 1px solid #e8edf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #172554;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: white;
+  background: #4f46e5;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  color: #64748b;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #4338ca;
+  background: #eef2ff;
+}
+
+.page {
+  width: min(900px, 92%);
+  margin: 48px auto;
+  flex: 1;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e7ecf3;
+  border-radius: 20px;
+  padding: 34px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, .05);
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #6366f1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+h1 {
+  margin: 0;
+  color: #172554;
+  font-size: clamp(27px, 4vw, 36px);
+}
+
+.subtitle {
+  margin: 9px 0 26px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.pending-badge {
+  min-width: 94px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: #4338ca;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.pending-badge strong {
+  font-size: 24px;
+}
+
+.pending-badge span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 22px;
+}
+
+.task-form input,
+.edit-area input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #dbe2ea;
+  border-radius: 11px;
+  padding: 13px 15px;
+  outline: none;
+}
+
+.task-form input:focus,
+.edit-area input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+.task-form button,
+.edit-area button {
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 18px;
+  background: #4f46e5;
+  color: #fff;
+  font-weight: 700;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.filter-button {
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 8px 13px;
+  color: #64748b;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter-button.selected {
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 2px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.task-item > input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #4f46e5;
+  flex: 0 0 auto;
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-text {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.task-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.secondary-button,
+.delete-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.delete-button {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.edit-area {
+  display: flex;
+  flex: 1;
+  gap: 7px;
+}
+
+.edit-area button {
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px 10px;
+  color: #94a3b8;
+}
+
+/* Estadísticas */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.stat-card {
+  padding: 22px;
+  border: 1px solid #e8edf4;
+  border-radius: 15px;
+  background: #fbfcff;
+}
+
+.stat-icon {
+  font-size: 22px;
+}
+
+.stat-card p {
+  margin: 12px 0 4px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  color: #172554;
+  font-size: 30px;
+}
+
+.progress-section {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 15px;
+  background: #f8fafc;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #334155;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #4f46e5;
+  transition: width .25s ease;
+}
+
+.progress-note {
+  color: #64748b;
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+
+.app-footer {
+  padding: 22px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 14px 4%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navigation {
+    justify-content: center;
+  }
+
+  .page {
+    margin: 25px auto;
+  }
+
+  .panel {
+    padding: 22px 17px;
+  }
+
+  .page-heading {
+    flex-direction: column;
+  }
+
+  .pending-badge {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+  }
+
+  .task-actions {
+    margin-left: 30px;
+  }
+
+  .edit-area {
+    flex-wrap: wrap;
+  }
+
+  .edit-area input {
+    flex-basis: 100%;
+  }
+
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+}
